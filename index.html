@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD: Base de Datos Autos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>⚙️ CRUD para Base de Datos de Autos</h1>
+    </header>
+
+    <div class="container">
+        <div class="note">
+            ⚠️ **Nota Importante:** Este es un *frontend* (interfaz de usuario) estático alojado en GitHub Pages. La funcionalidad real de **Crear, Actualizar y Eliminar** (CRUD) requiere un servidor *backend* (como Python/Flask o Node.js) que debe ser ejecutado y alojado por separado.
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="auto">🚗 Autos</button>
+            <button class="tab-button" data-tab="color">🎨 Colores</button>
+            <button class="tab-button" data-tab="tipo">🏷️ Tipos</button>
+        </div>
+
+        <div id="auto" class="tab-content active">
+            <h2>Gestión de Autos (CRUD)</h2>
+            <div class="crud-form">
+                <input type="text" placeholder="Marca (Ej: Toyota)">
+                <input type="text" placeholder="Modelo (Ej: Corolla)">
+                <input type="text" placeholder="Placa (Ej: P123ABC)">
+                <input type="number" placeholder="ID Color">
+                <input type="number" placeholder="ID Tipo">
+                <button onclick="alert('Función Crear (POST) ejecutada.')">Crear Auto</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Placa</th>
+                        <th>Color (ID)</th>
+                        <th>Tipo (ID)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Honda</td>
+                        <td>Civic</td>
+                        <td>H456XYZ</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>
+                            <button class="action-btn edit-btn">Editar</button>
+                            <button class="action-btn delete-btn">Eliminar</button>
+                        </td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+
+        <div id="color" class="tab-content">
+            <h2>Gestión de Colores (CRUD)</h2>
+            <div class="crud-form">
+                <input type="text" placeholder="Nombre del Color (Ej: Rojo)">
+                <button onclick="alert('Función Crear Color (POST) ejecutada.')">Crear Color</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Gris</td><td><button class="action-btn edit-btn">Editar</button><button class="action-btn delete-btn">Eliminar</button></td></tr>
+                    <tr><td>2</td><td>Azul</td><td><button class="action-btn edit-btn">Editar</button><button class="action-btn delete-btn">Eliminar</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="tipo" class="tab-content">
+            <h2>Gestión de Tipos de Auto (CRUD)</h2>
+            <div class="crud-form">
+                <input type="text" placeholder="Nombre del Tipo (Ej: Sedán)">
+                <button onclick="alert('Función Crear Tipo (POST) ejecutada.')">Crear Tipo</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Sedán</td><td><button class="action-btn edit-btn">Editar</button><button class="action-btn delete-btn">Eliminar</button></td></tr>
+                    <tr><td>2</td><td>SUV</td><td><button class="action-btn edit-btn">Editar</button><button class="action-btn delete-btn">Eliminar</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.getAttribute('data-tab');
+
+                    // Desactivar todos los botones y contenidos
+                    tabs.forEach(b => b.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // Activar el botón y el contenido correspondiente
+                    tab.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
